@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-220611-6BBE-HannaA397242ModThreePowers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(a(m))_{m\\ge 0}$ be the integer sequence A397242 with ordinary generating series $A(x)=\\sum_{m\\ge 0} a(m)x^m$ defined by the formal identity\n\n$$A(x)=\\exp\\!\\left(x+\\sum_{m\\ge 2}\\frac{m^2-1}{m^2}a(m)x^m\\right).$$\n\nPaul D. Hanna conjectured that for every positive integer $n$,\n\n$$a(n)\\equiv 1\\pmod{3}\\quad\\Longleftrightarrow\\quad \\exists k\\in\\mathbb Z_{\\ge 0},\\ \\bigl(n+2=3^k\\ \\text{or}\\ n+2=2\\cdot 3^k\\bigr).$$",
+          "title": "Hanna’s residue-one conjecture modulo 3 for OEIS A397242",
+          "value": "The conjecture describes exactly which coefficients have remainder one modulo three in terms of the ternary digits of the shifted index."
+        },
+        "zh": {
+          "statement": "设整数数列 $(a(m))_{m\\ge 0}$ 为 OEIS A397242，其普通生成函数 $A(x)=\\sum_{m\\ge 0} a(m)x^m$ 由下列形式恒等式定义。\n\n$$A(x)=\\exp\\!\\left(x+\\sum_{m\\ge 2}\\frac{m^2-1}{m^2}a(m)x^m\\right).$$\n\nPaul D. Hanna 猜想，对每个正整数 $n$，都有\n\n$$a(n)\\equiv 1\\pmod{3}\\quad\\Longleftrightarrow\\quad \\exists k\\in\\mathbb Z_{\\ge 0},\\ \\bigl(n+2=3^k\\ \\text{或}\\ n+2=2\\cdot 3^k\\bigr).$$",
+          "title": "Hanna 关于 OEIS A397242 的模 3 余 1 猜想",
+          "value": "这一猜想用下标加二后的三进制数位，精确刻画哪些生成函数系数除以三余一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A397242, revision #2 (19 June 2026), second COMMENTS paragraph. “Conjecture: for n > 0, a(n) == 1 (mod 3) iff n+2 is of the form 3^k or 2*3^k.”",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed the residue-one characterization in OEIS A397242 revision #2. TrureTuring proved both directions in hanna_conjecture_one at commit 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29. The generating_unique theorem identifies the coefficients specified by the original generating function.",
+        "revision": "7108833b9896b531aa4af792046ef13d7f4d7b11",
+        "sha256": "e8a8f507755b739046b642af8d11cc783f8275bc926952001010f4c4c841fa6d"
+      },
+      "state": "preparing",
+      "target_digest": "e228f0813c268e7ae59ed592acb335a3d6654fffa85193f6bdb72a402aa911bc"
+    }
+  }
 }
