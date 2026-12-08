@@ -24,6 +24,30 @@
           "value": "这一猜想用下标加二后的三进制数位，精确刻画哪些生成函数系数除以三余一。"
         }
       },
+      "review": {
+        "boundary_cases": "The sequence starts at n = 0, with a(0) = 1 forced by the identity. The claim starts at n = 1, where a(1) = 1 and n+2 = 3. For positive n either power representation necessarily has k ≥ 1, so permitting k = 0 agrees with the source.",
+        "correspondence": {
+          "conclusion": "The integer remainder equals 1 iff the natural index shifted by two is either 3^k or 2·3^k for a natural exponent k.",
+          "correspondence": "The English and Chinese statements, frozen manuscript, formal definitions and full biconditional agree with the original revision and retained published comment.",
+          "definitions": "The NAME and original FORMULA (1) define A as exp(x + Σ_{m≥2} ((m²−1)/m²) a(m)x^m). The target sets the exponent coefficients to 0 and 1 at degrees 0 and 1, and uses exactly the displayed rational weight at all subsequent degrees.",
+          "hypotheses": "The series is ordinary with integer coefficients indexed from zero. The identity is interpreted formally over the rationals. The claimed equivalence holds under this identity at every positive natural index.",
+          "reviewer": "site-review-hbtCmMEv7y6NbF7llcDc4WhXcX2lDzkE-uswwFf32Xk",
+          "scope": "This is only the second COMMENTS conjecture (residue one). The parity conjecture and the distinct-powers-of-three residue-two conjecture are separately assigned. The normalization-limit observation is a further independent question.",
+          "source_statement": "OEIS A397242 revision 2, second COMMENTS paragraph, states “Conjecture: for n > 0, a(n) == 1 (mod 3) iff n+2 is of the form 3^k or 2*3^k.”"
+        },
+        "dependencies": "Mathlib PowerSeries.mk, rational formal exponential, and substitution into a series with zero constant coefficient implement the original definition. The fixed upstream recurrence, generating_unique and hanna_conjecture_one provide the proof.",
+        "domains": "a : ℕ → ℤ; generating series and exponent in ℚ[[x]]; indices and power exponents are natural; the modular remainder is an integer.",
+        "evidence": {
+          "audit_sha256": "542770e352db0e2da97553d72e6e7fb2f865c5ac18faaaaa3cad7e304976aa91",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0c4a021c974c436981ccbc09be290013f07711496a1344ad3d23fbcd29e51534"
+        },
+        "nonvacuity": "The upstream integer recurrence has a(0) = 1 and satisfies the formal equation. Its log_derivative_identity and coeff_M_rat give X A′ = (X L′) A. In Q[[x]], exp(L) is a unit with constant term 1, and the derivative of A/exp(L) vanishes, forcing A = exp(L). generating_unique also proves coefficient uniqueness. The independent Lean audit formalizes existence against the frozen definitions.",
+        "preparer": "site-publication-7108833b9896b531aa4af792046ef13d7f4d7b11",
+        "reviewer": "site-review-hbtCmMEv7y6NbF7llcDc4WhXcX2lDzkE-uswwFf32Xk",
+        "source_sha256": "e8a8f507755b739046b642af8d11cc783f8275bc926952001010f4c4c841fa6d",
+        "target_digest": "e228f0813c268e7ae59ed592acb335a3d6654fffa85193f6bdb72a402aa911bc"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "7108833b9896b531aa4af792046ef13d7f4d7b11",
         "sha256": "e8a8f507755b739046b642af8d11cc783f8275bc926952001010f4c4c841fa6d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e228f0813c268e7ae59ed592acb335a3d6654fffa85193f6bdb72a402aa911bc"
     }
   }

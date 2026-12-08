@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sequence starts at n = 0, with a(0) = 1 forced by the identity. The claim starts at n = 1, where a(1) = 1 and n+2 = 3. For positive n either power representation necessarily has k ≥ 1, so permitting k = 0 agrees with the source.",
+      "clause": "ordinary-integer-series",
+      "conclusion": "Each rational series coefficient is precisely the corresponding integer term.",
+      "definitions": "OEISA397242.series is PowerSeries.mk of the rational casts of the integer sequence.",
+      "dependencies": "Mathlib PowerSeries.mk, rational formal exponential, and substitution into a series with zero constant coefficient implement the original definition. The fixed upstream recurrence, generating_unique and hanna_conjecture_one provide the proof.",
+      "hypotheses": "The sequence is integral and indexed from zero; its defining equation is the next clause.",
+      "nonvacuity": "The upstream integer recurrence has a(0) = 1 and satisfies the formal equation. Its log_derivative_identity and coeff_M_rat give X A′ = (X L′) A. In Q[[x]], exp(L) is a unit with constant term 1, and the derivative of A/exp(L) vanishes, forcing A = exp(L). generating_unique also proves coefficient uniqueness. The independent Lean audit formalizes existence against the frozen definitions.",
+      "quantifiers": "The sequence is defined on all nonnegative integers.",
+      "scope_and_credit": "Paul D. Hanna added the conjecture in OEIS A397242 revision 2 on June 19, 2026. Revision 23 retains it. TrureTuring proves the characterization in ExponentialSquareWeightTernarySupport.hanna_conjecture_one at 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29, with generating_unique identifying the original coefficients. This is only the second COMMENTS conjecture (residue one). The parity conjecture and the distinct-powers-of-three residue-two conjecture are separately assigned. The normalization-limit observation is a further independent question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sequence starts at n = 0, with a(0) = 1 forced by the identity. The claim starts at n = 1, where a(1) = 1 and n+2 = 3. For positive n either power representation necessarily has k ≥ 1, so permitting k = 0 agrees with the source.",
+      "clause": "formal-exponential-equation",
+      "conclusion": "The target equality has exactly the source exponent, ordinary coefficients, and rational divisions.",
+      "definitions": "OEISA397242.exponent has constant coefficient zero, linear coefficient one, and degree m≥2 coefficient ((m:ℚ)^2−1)*(a m:ℚ)/(m:ℚ)^2.",
+      "dependencies": "Mathlib PowerSeries.mk, rational formal exponential, and substitution into a series with zero constant coefficient implement the original definition. The fixed upstream recurrence, generating_unique and hanna_conjecture_one provide the proof.",
+      "hypotheses": "The zero constant coefficient ensures formal substitution of the exponential is defined.",
+      "nonvacuity": "The upstream integer recurrence has a(0) = 1 and satisfies the formal equation. Its log_derivative_identity and coeff_M_rat give X A′ = (X L′) A. In Q[[x]], exp(L) is a unit with constant term 1, and the derivative of A/exp(L) vanishes, forcing A = exp(L). generating_unique also proves coefficient uniqueness. The independent Lean audit formalizes existence against the frozen definitions.",
+      "quantifiers": "All degrees are represented in the equality of formal power series.",
+      "scope_and_credit": "Paul D. Hanna added the conjecture in OEIS A397242 revision 2 on June 19, 2026. Revision 23 retains it. TrureTuring proves the characterization in ExponentialSquareWeightTernarySupport.hanna_conjecture_one at 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29, with generating_unique identifying the original coefficients. This is only the second COMMENTS conjecture (residue one). The parity conjecture and the distinct-powers-of-three residue-two conjecture are separately assigned. The normalization-limit observation is a further independent question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sequence starts at n = 0, with a(0) = 1 forced by the identity. The claim starts at n = 1, where a(1) = 1 and n+2 = 3. For positive n either power representation necessarily has k ≥ 1, so permitting k = 0 agrees with the source.",
+      "clause": "positive-index-residue-one",
+      "conclusion": "Remainder one is equivalent to membership in the two stated power families, for the entire original positive range.",
+      "definitions": "The natural shifted index is n+2. The left side is the integer remainder a n % 3. The disjunction is equivalent to a single existential over the two displayed forms.",
+      "dependencies": "Mathlib PowerSeries.mk, rational formal exponential, and substitution into a series with zero constant coefficient implement the original definition. The fixed upstream recurrence, generating_unique and hanna_conjecture_one provide the proof.",
+      "hypotheses": "The original defining identity and n>0 are the only mathematical assumptions.",
+      "nonvacuity": "The upstream integer recurrence has a(0) = 1 and satisfies the formal equation. Its log_derivative_identity and coeff_M_rat give X A′ = (X L′) A. In Q[[x]], exp(L) is a unit with constant term 1, and the derivative of A/exp(L) vanishes, forcing A = exp(L). generating_unique also proves coefficient uniqueness. The independent Lean audit formalizes existence against the frozen definitions.",
+      "quantifiers": "For all n : ℕ with 0<n, both directions of the iff are asserted and the exponents range over ℕ.",
+      "scope_and_credit": "Paul D. Hanna added the conjecture in OEIS A397242 revision 2 on June 19, 2026. Revision 23 retains it. TrureTuring proves the characterization in ExponentialSquareWeightTernarySupport.hanna_conjecture_one at 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29, with generating_unique identifying the original coefficients. This is only the second COMMENTS conjecture (residue one). The parity conjecture and the distinct-powers-of-three residue-two conjecture are separately assigned. The normalization-limit observation is a further independent question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0c4a021c974c436981ccbc09be290013f07711496a1344ad3d23fbcd29e51534",
+  "repository": "lean4human/L4H-20261208-220611-6BBE-HannaA397242ModThreePowers",
+  "reviewer_operation": "site-review-hbtCmMEv7y6NbF7llcDc4WhXcX2lDzkE-uswwFf32Xk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original revision supplies the integer sequence, exact ordinary generating equation, zero starting index, and the complete residue-one biconditional for positive indices. All these elements are represented in the frozen target. Formal differentiation connects the original equation to the uniquely determined upstream coefficients, and the fixed declaration proves both directions for every positive index. This is only the second COMMENTS conjecture (residue one). The parity conjecture and the distinct-powers-of-three residue-two conjecture are separately assigned. The normalization-limit observation is a further independent question.",
+  "source_digest": "e8a8f507755b739046b642af8d11cc783f8275bc926952001010f4c4c841fa6d",
+  "target_id": "proposition"
+}
